@@ -1,0 +1,241 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col">
+      <h2>Crear Nueva Reserva</h2>
+    </div>
+  </div>
+
+  <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()" class="mt-4">
+    <!-- Datos de la Empresa -->
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h3 class="h5 mb-0">Datos de la Empresa</h3>
+      </div>
+      <div class="card-body" formGroupName="companyData">
+        
+        <div class="mb-3">
+          <label class="form-label required">Nombre de la Empresa</label>
+          <input type="text" class="form-control" [ngClass]="{'is-invalid': bookingForm.get('companyData.companyName')?.touched && bookingForm.get('companyData.companyName')?.invalid}" formControlName="companyName">
+          <div class="invalid-feedback" *ngIf="bookingForm.get('companyData.companyName')?.touched">
+            <div *ngIf="bookingForm.get('companyData.companyName')?.errors?.['required']">
+              El nombre de la empresa es requerido
+            </div>
+            <div *ngIf="bookingForm.get('companyData.companyName')?.errors?.['minlength']">
+              El nombre debe tener al menos 5 caracteres
+            </div>
+            <div *ngIf="bookingForm.get('companyData.companyName')?.errors?.['invalidName']">
+              El nombre contiene caracteres inválidos
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label required">Email Corporativo</label>
+          <input type="email" class="form-control" [ngClass]="{'is-invalid': bookingForm.get('companyData.companyEmail')?.touched && bookingForm.get('companyData.companyEmail')?.invalid}" formControlName="companyEmail" placeholder="ejemplo@empresa.com">
+          <div class="invalid-feedback" *ngIf="bookingForm.get('companyData.companyEmail')?.touched">
+            <div *ngIf="bookingForm.get('companyData.companyEmail')?.errors?.['required']">
+              El email es requerido
+            </div>
+            <div *ngIf="bookingForm.get('companyData.companyEmail')?.errors?.['email']">
+              Ingrese un email válido
+            </div>
+            <div *ngIf="bookingForm.get('companyData.companyEmail')?.errors?.['invalidEmail']">
+              El formato del email no es válido
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label required">Teléfono de Contacto</label>
+          <input type="tel" class="form-control" [ngClass]="{'is-invalid': bookingForm.get('companyData.companyPhone')?.touched && bookingForm.get('companyData.companyPhone')?.invalid}" formControlName="companyPhone" placeholder="+54 11 1234-5678">
+          <div class="invalid-feedback" *ngIf="bookingForm.get('companyData.companyPhone')?.touched">
+            <div *ngIf="bookingForm.get('companyData.companyPhone')?.errors?.['required']">
+              El teléfono es requerido
+            </div>
+            <div *ngIf="bookingForm.get('companyData.companyPhone')?.errors?.['invalidPhone']">
+              Ingrese un teléfono válido (+54 11 1234-5678)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detalles del Evento -->
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h3 class="h5 mb-0">Detalles del Evento</h3>
+      </div>
+      <div class="card-body" formGroupName="eventData">
+        <div class="mb-3">
+          <label class="form-label required">Lugar del Evento</label>
+          <div class="input-group">
+          <select class="form-select" [ngClass]="{'is-invalid': bookingForm.get('eventData.venueId')?.touched && bookingForm.get('eventData.venueId')?.invalid}" formControlName="venueId">
+            <option value="">Seleccione un lugar</option>
+            <option *ngFor="let venue of venues" [value]="venue.id">
+              {{ venue.name }}
+            </option>
+          </select>
+        </div>
+          <div class="invalid-feedback" *ngIf="bookingForm.get('eventData.venueId')?.touched">
+            <div *ngIf="bookingForm.get('eventData.venueId')?.errors?.['required']">
+              Debe seleccionar un lugar para el evento
+            </div>
+            <div *ngIf="bookingForm.get('eventData.venueId')?.errors?.['unavailable']">
+              {{bookingForm.get('eventData.venueId')?.errors?.['unavailable']}}
+            </div>
+            <div *ngIf="bookingForm.get('eventData.venueId')?.errors?.['serverError']">
+              Error al verificar disponibilidad
+            </div>
+          </div>
+          <div *ngIf="bookingForm.get('eventData.venueId')?.pending" class="text-info">
+            <small>Verificando disponibilidad...</small>
+          </div>
+      </div>
+
+        <div class="mb-3">
+          <label class="form-label required">Fecha</label>
+          <input type="date" class="form-control" [ngClass]="{'is-invalid': bookingForm.get('eventData.eventDate')?.touched && bookingForm.get('eventData.eventDate')?.invalid}"  formControlName="eventDate">
+          <div class="invalid-feedback" *ngIf="bookingForm.get('eventData.eventDate')?.touched">
+            <div *ngIf="bookingForm.get('eventData.eventDate')?.errors?.['required']">
+              La fecha es requerida
+            </div>
+            <div *ngIf="bookingForm.get('eventData.eventDate')?.errors?.['pastDate']">
+              La fecha no puede ser en el pasado
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label required">Hora de Inicio</label>
+          <input type="time" class="form-control" formControlName="startTime">
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label required">Hora de Finalización</label>
+          <input type="time" class="form-control" formControlName="endTime">
+          <div class="invalid-feedback" *ngIf="bookingForm.get('eventData')?.errors?.['invalidTimeRange'] && (bookingForm.get('eventData.startTime')?.touched || bookingForm.get('eventData.endTime')?.touched)">
+            La hora de finalización debe ser posterior a la hora de inicio
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label required">Cantidad Total de Personas</label>
+          <input type="number" class="form-control" formControlName="totalPeople" [ngClass]="{'is-invalid': bookingForm.get('eventData.totalPeople')?.touched && bookingForm.get('eventData.totalPeople')?.invalid}">
+          <div class="invalid-feedback" *ngIf="bookingForm.get('eventData.totalPeople')?.touched">
+            <div *ngIf="bookingForm.get('eventData.totalPeople')?.errors?.['required']">
+              La cantidad de personas es requerida
+            </div>
+            <div *ngIf="bookingForm.get('eventData.totalPeople')?.errors?.['min']">
+              La cantidad debe ser mayor a 0
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Servicios Adicionales -->
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h3 class="h5 mb-0">Servicios Adicionales</h3>
+        <button type="button" class="btn btn-light btn-sm" (click)="addService()">
+          + Agregar Servicio
+        </button>
+      </div>
+
+      <div class="card-body">
+        <div formArrayName="services">
+          <div *ngFor="let serviceForm of servicesArray.controls; let i=index" [formGroupName]="i" class="border rounded p-3 mb-3 position-relative">
+          <div class="border rounded p-3 mb-3 position-relative">
+          <button type="button" class="btn-close position-absolute top-0 end-0 m-2"></button>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label required">Tipo de Servicio</label>
+                <select class="form-select" formControlName="serviceId" (change)="calculateServicePrice(i)">
+                  <option value="">Seleccione un servicio</option>
+                  <option *ngFor="let service of services" [value]="service.id">
+                    {{service.name}}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label required">Cantidad de Personas</label>
+                <input type="number" class="form-control" formControlName="quantity" (change)="calculateServicePrice(i)">
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label required">Hora de Inicio</label>
+                <input type="time" class="form-control" formControlName="startTime">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="form-label required">Hora de Finalización</label>
+                <input type="time" class="form-control" formControlName="endTime">
+              </div>
+            </div>
+          </div>
+
+          <div class="text-end">
+            <small class="text-muted">
+              Subtotal del servicio: {{serviceForm.get('pricePerPerson')?.value | currency}}
+            </small>
+          </div>
+        </div>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- Resumen de Costos -->
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h3 class="h5 mb-0">Resumen de Costos</h3>
+      </div>
+      <div class="card-body">
+        <div class="row mb-2">
+          <div class="col">
+            <h6>Subtotal:</h6>
+          </div>
+          <div class="col-auto">
+            <h6>{{ getSubtotal() | currency }}</h6>
+          </div>
+        </div>
+
+        <div class="row mb-2 text-success" *ngIf="bookingForm.get('eventData.totalPeople')?.value > 100">
+          <div class="col">
+            <h6>Descuento (15%):</h6>
+            <small>¡Descuento aplicado por grupo mayor a 100 personas!</small>
+          </div>
+          <div class="col-auto">
+            <h6>-{{getSubtotal() * 0.15 | currency}}</h6>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <h5 class="mb-0">Total Final:</h5>
+          </div>
+          <div class="col-auto">
+            <h5 class="mb-0">{{calculateTotalAmount() | currency}}</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón Submit -->
+    <div class="d-grid gap-2">
+      <button type="submit" class="btn btn-primary btn-lg">
+        Crear Reserva
+      </button>
+    </div>
+  </form>
+</div>
+

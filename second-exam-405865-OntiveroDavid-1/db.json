@@ -1,0 +1,632 @@
+{
+  "venues": [
+    {
+      "id": "v1",
+      "name": "Centro de Convenciones Aurora",
+      "capacity": 500,
+      "pricePerHour": 350,
+      "amenities": [
+        "Estacionamiento gratuito",
+        "WiFi de alta velocidad",
+        "Sistema de audio",
+        "Proyectores HD",
+        "Cocina industrial"
+      ],
+      "address": "Av. Principal 123, Ciudad Empresarial"
+    },
+    {
+      "id": "v2",
+      "name": "Business Center Plaza",
+      "capacity": 200,
+      "pricePerHour": 250,
+      "amenities": [
+        "Seguridad 24/7",
+        "WiFi empresarial",
+        "Equipo audiovisual",
+        "Aire acondicionado"
+      ],
+      "address": "Calle Comercial 456, Distrito Financiero"
+    },
+    {
+      "id": "v3",
+      "name": "Hotel Executive Gardens",
+      "capacity": 800,
+      "pricePerHour": 600,
+      "amenities": [
+        "Valet parking",
+        "Servicio de catering",
+        "Sistema de iluminación",
+        "Escenario",
+        "Vestidores",
+        "Lobby exclusivo"
+      ],
+      "address": "Av. Corporativa 789, Zona Hotelera"
+    }
+  ],
+  "services": [
+    {
+      "id": "s1",
+      "name": "Catering Ejecutivo",
+      "pricePerPerson": 45,
+      "minimumPeople": 20,
+      "description": "Menú gourmet con opciones vegetarianas y veganas"
+    },
+    {
+      "id": "s2",
+      "name": "Servicio de Coffee Break",
+      "pricePerPerson": 15,
+      "minimumPeople": 15,
+      "description": "Café, té, bocadillos y pastelería fina"
+    },
+    {
+      "id": "s3",
+      "name": "Equipo Audiovisual Premium",
+      "pricePerPerson": 10,
+      "minimumPeople": 50,
+      "description": "Pantallas LED, sonido profesional y microfonía"
+    },
+    {
+      "id": "s4",
+      "name": "Decoración Corporativa",
+      "pricePerPerson": 8,
+      "minimumPeople": 30,
+      "description": "Arreglos florales, banners y señalización personalizada"
+    },
+    {
+      "id": "s5",
+      "name": "Servicio de Fotografía",
+      "pricePerPerson": 5,
+      "minimumPeople": 50,
+      "description": "Cobertura fotográfica profesional del evento"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "b1",
+      "bookingCode": "TEC2810A123",
+      "companyName": "Tech Solutions Inc",
+      "companyEmail": "events@techsolutions.com",
+      "contactPhone": "+1234567890",
+      "venueId": "v1",
+      "eventDate": "2024-10-28",
+      "startTime": "14:00",
+      "endTime": "20:00",
+      "totalPeople": 150,
+      "services": [
+        {
+          "serviceId": "s1",
+          "quantity": 150,
+          "pricePerPerson": 45,
+          "startTime": "15:00",
+          "endTime": "17:00"
+        },
+        {
+          "serviceId": "s2",
+          "quantity": 150,
+          "pricePerPerson": 15,
+          "startTime": "17:30",
+          "endTime": "18:30"
+        }
+      ],
+      "totalAmount": 9000,
+      "status": "confirmed",
+      "createdAt": "2024-10-15T10:30:00Z"
+    },
+    {
+      "id": "b2",
+      "bookingCode": "INN2910B456",
+      "companyName": "Innovate Corp",
+      "companyEmail": "meetings@innovate.com",
+      "contactPhone": "+1987654321",
+      "venueId": "v2",
+      "eventDate": "2024-10-29",
+      "startTime": "09:00",
+      "endTime": "15:00",
+      "totalPeople": 80,
+      "services": [
+        {
+          "serviceId": "s2",
+          "quantity": 80,
+          "pricePerPerson": 15,
+          "startTime": "10:30",
+          "endTime": "11:30"
+        },
+        {
+          "serviceId": "s3",
+          "quantity": 80,
+          "pricePerPerson": 10,
+          "startTime": "09:00",
+          "endTime": "15:00"
+        }
+      ],
+      "totalAmount": 2000,
+      "status": "pending",
+      "createdAt": "2024-10-20T14:15:00Z"
+    },
+    {
+      "id": "b3",
+      "bookingCode": "GLO3010C789",
+      "companyName": "Global Enterprises",
+      "companyEmail": "events@global.com",
+      "contactPhone": "+1122334455",
+      "venueId": "v3",
+      "eventDate": "2024-10-30",
+      "startTime": "18:00",
+      "endTime": "23:00",
+      "totalPeople": 300,
+      "services": [
+        {
+          "serviceId": "s1",
+          "quantity": 300,
+          "pricePerPerson": 45,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        },
+        {
+          "serviceId": "s4",
+          "quantity": 300,
+          "pricePerPerson": 8,
+          "startTime": "18:00",
+          "endTime": "23:00"
+        },
+        {
+          "serviceId": "s5",
+          "quantity": 300,
+          "pricePerPerson": 5,
+          "startTime": "18:00",
+          "endTime": "23:00"
+        }
+      ],
+      "totalAmount": 17400,
+      "status": "confirmed",
+      "createdAt": "2024-10-01T09:45:00Z"
+    },
+    {
+      "id": "b4",
+      "bookingCode": "DIG3110D012",
+      "companyName": "Digital Solutions",
+      "companyEmail": "contact@digital.com",
+      "contactPhone": "+1567890123",
+      "venueId": "v1",
+      "eventDate": "2024-10-31",
+      "startTime": "10:00",
+      "endTime": "16:00",
+      "totalPeople": 100,
+      "services": [
+        {
+          "serviceId": "s2",
+          "quantity": 100,
+          "pricePerPerson": 15,
+          "startTime": "11:30",
+          "endTime": "12:30"
+        }
+      ],
+      "totalAmount": 1500,
+      "status": "cancelled",
+      "createdAt": "2024-10-10T16:20:00Z"
+    },
+    {
+      "id": "e7ad",
+      "companyName": "testtest",
+      "companyEmail": "test@gmail.com",
+      "contactPhone": "03517728987",
+      "venueId": "v1",
+      "eventDate": "2024-10-28",
+      "startTime": "14:04",
+      "endTime": "14:06",
+      "totalPeople": 50,
+      "services": [
+        {
+          "serviceId": "s1",
+          "quantity": 50,
+          "startTime": "14:04",
+          "endTime": "15:05"
+        }
+      ],
+      "bookingCode": "TES28104724",
+      "totalAmount": 2250,
+      "status": "pending",
+      "createdAt": "2024-10-28T17:05:07.744Z"
+    },
+    {
+      "id": "54ac",
+      "companyName": "sadas",
+      "companyEmail": "asdas@hotmal.com",
+      "contactPhone": "+543517728987",
+      "venueId": "v1",
+      "eventDate": "2024-10-28",
+      "startTime": "14:24",
+      "endTime": "15:24",
+      "totalPeople": 499,
+      "services": [
+        {
+          "serviceId": "s1",
+          "quantity": 499,
+          "startTime": "14:25",
+          "endTime": "14:25"
+        }
+      ],
+      "bookingCode": "SAD28100950",
+      "totalAmount": 19086.75,
+      "status": "pending",
+      "createdAt": "2024-10-28T17:25:31.373Z"
+    },
+    {
+      "id": "842d",
+      "companyName": "asdasdasdad",
+      "companyEmail": "fabio@trasusargenitina.com",
+      "contactPhone": "+543517728987",
+      "venueId": "v1",
+      "eventDate": "2024-10-29",
+      "startTime": "15:32",
+      "endTime": "17:32",
+      "totalPeople": 500,
+      "services": [
+        {
+          "serviceId": "s1",
+          "quantity": 500,
+          "startTime": "15:32",
+          "endTime": "17:32"
+        }
+      ],
+      "bookingCode": "ASD28108346",
+      "totalAmount": 19125,
+      "status": "pending",
+      "createdAt": "2024-10-28T18:33:39.735Z"
+    },
+    {
+      "id": "fd66",
+      "companyName": "david1",
+      "companyEmail": "david1@gmail.com",
+      "companyPhone": "+541123456789",
+      "venueId": "v1",
+      "eventDate": "2024-12-22",
+      "startTime": "22:22",
+      "endTime": "11:11",
+      "totalPeople": 44,
+      "services": [],
+      "bookingCode": "DAV13117013",
+      "totalAmount": 0,
+      "status": "pending",
+      "createdAt": "2024-11-14T01:36:58.383Z"
+    },
+    {
+      "id": "6279",
+      "companyName": "sdasdasd",
+      "companyEmail": "asdasd@adsasd.com",
+      "companyPhone": "+541112345678",
+      "venueId": "v1",
+      "eventDate": "2024-12-22",
+      "startTime": "22:22",
+      "endTime": "11:11",
+      "totalPeople": 23,
+      "services": [
+        {
+          "serviceId": "s3",
+          "quantity": 11,
+          "startTime": "22:22",
+          "endTime": "11:11",
+          "pricePerPerson": 110
+        }
+      ],
+      "bookingCode": "SDA13119182",
+      "totalAmount": 110,
+      "status": "pending",
+      "createdAt": "2024-11-14T01:52:03.668Z"
+    },
+    {
+      "id": "38be",
+      "companyName": "adsadsads",
+      "companyEmail": "sdaasd@dasda",
+      "companyPhone": "+541123456789",
+      "venueId": "v1",
+      "eventDate": "2024-12-22",
+      "startTime": "22:22",
+      "endTime": "11:11",
+      "totalPeople": 110,
+      "services": [
+        {
+          "serviceId": "s2",
+          "quantity": 23,
+          "startTime": "22:22",
+          "endTime": "11:11",
+          "pricePerPerson": 345
+        }
+      ],
+      "bookingCode": "ADS14110262",
+      "totalAmount": 293.25,
+      "status": "pending",
+      "createdAt": "2024-11-14T04:48:48.413Z"
+    },
+    {
+      "id": "b039",
+      "companyName": "sdasd",
+      "companyEmail": "asdasd@asdasd",
+      "companyPhone": "+541112345678",
+      "venueId": "v2",
+      "eventDate": "1123-03-12",
+      "startTime": "12:12",
+      "endTime": "04:42",
+      "totalPeople": 21231,
+      "services": [
+        {
+          "serviceId": "s2",
+          "quantity": 123,
+          "startTime": "12:32",
+          "endTime": "03:21",
+          "pricePerPerson": 1845
+        }
+      ],
+      "bookingCode": "SDA14119916",
+      "totalAmount": 1568.25,
+      "status": "pending",
+      "createdAt": "2024-11-14T04:54:35.227Z"
+    },
+    {
+      "id": "76d5",
+      "companyName": "sddasasd",
+      "companyEmail": "asd@asdasd",
+      "companyPhone": "+5411123412",
+      "venueId": "v1",
+      "eventDate": "2000-12-31",
+      "startTime": "11:11",
+      "endTime": "22:22",
+      "totalPeople": 312123,
+      "services": [
+        {
+          "serviceId": "s1",
+          "quantity": 222222222,
+          "startTime": "11:11",
+          "endTime": "22:22",
+          "pricePerPerson": 9999999990
+        }
+      ],
+      "bookingCode": "SDD14111454",
+      "totalAmount": 8499999991.5,
+      "status": "pending",
+      "createdAt": "2024-11-14T04:58:54.355Z"
+    },
+    {
+      "id": "8326",
+      "companyName": "dsasdsad",
+      "companyEmail": "sdaasd@asdads",
+      "companyPhone": "+541112341234",
+      "venueId": "v1",
+      "eventDate": "2024-12-22",
+      "startTime": "11:11",
+      "endTime": "22:22",
+      "totalPeople": 35,
+      "services": [
+        {
+          "serviceId": "s3",
+          "quantity": 11,
+          "startTime": "11:11",
+          "endTime": "22:22",
+          "pricePerPerson": 110
+        }
+      ],
+      "bookingCode": "DSA14112681",
+      "totalAmount": 110,
+      "status": "pending",
+      "createdAt": "2024-11-14T05:00:25.816Z"
+    },
+    {
+      "id": "9f12",
+      "companyName": "sdasda",
+      "companyEmail": "asdasd@asdasd",
+      "companyPhone": "+541112341234",
+      "venueId": "v1",
+      "eventDate": "2022-01-23",
+      "startTime": "11:11",
+      "endTime": "22:22",
+      "totalPeople": 50,
+      "services": [
+        {
+          "serviceId": "s2",
+          "quantity": 25,
+          "startTime": "11:11",
+          "endTime": "22:22",
+          "pricePerPerson": 375
+        }
+      ],
+      "bookingCode": "SDA14112561",
+      "totalAmount": 375,
+      "status": "pending",
+      "createdAt": "2024-11-14T05:05:32.328Z"
+    },
+    {
+      "id": "4183",
+      "companyName": "asddasd",
+      "companyEmail": "asdasd@adsasdadas.com",
+      "companyPhone": "+541112341234",
+      "venueId": "v1",
+      "eventDate": "2222-02-22",
+      "startTime": "11:11",
+      "endTime": "22:22",
+      "totalPeople": 222,
+      "services": [
+        {
+          "serviceId": "s1",
+          "quantity": 222,
+          "startTime": "11:01",
+          "endTime": "22:22",
+          "pricePerPerson": 9990
+        }
+      ],
+      "bookingCode": "ASD14114209",
+      "totalAmount": 8491.5,
+      "status": "pending",
+      "createdAt": "2024-11-14T05:11:28.892Z"
+    },
+    {
+      "id": "e410",
+      "companyName": "sdaasd",
+      "companyEmail": "sdasda@sda",
+      "companyPhone": "+541111111111",
+      "venueId": "v1",
+      "eventDate": "32121-02-21",
+      "startTime": "11:11",
+      "endTime": "22:22",
+      "totalPeople": 222,
+      "services": [
+        {
+          "serviceId": "s3",
+          "quantity": 22,
+          "startTime": "11:11",
+          "endTime": "22:22",
+          "pricePerPerson": 220
+        }
+      ],
+      "bookingCode": "SDA14119269",
+      "totalAmount": 187,
+      "status": "pending",
+      "createdAt": "2024-11-14T05:33:45.149Z"
+    },
+    {
+      "id": "8dcd",
+      "companyName": "dadsasd",
+      "companyEmail": "sdasd@addas",
+      "companyPhone": "+541112341234",
+      "venueId": "v1",
+      "eventDate": "2222-02-22",
+      "startTime": "11:01",
+      "endTime": "22:22",
+      "totalPeople": 222,
+      "services": [
+        {
+          "serviceId": "s4",
+          "quantity": 2222,
+          "startTime": "22:22",
+          "endTime": "11:01",
+          "pricePerPerson": 17776
+        }
+      ],
+      "bookingCode": "DAD14116597",
+      "totalAmount": 15109.6,
+      "status": "pending",
+      "createdAt": "2024-11-14T05:35:08.786Z"
+    },
+    {
+      "id": "d492",
+      "companyName": "dsasd",
+      "companyEmail": "asdasd@dasasd",
+      "companyPhone": "+541111111111",
+      "venueId": "v1",
+      "eventDate": "22222-02-22",
+      "startTime": "11:11",
+      "endTime": "22:22",
+      "totalPeople": 50,
+      "services": [
+        {
+          "serviceId": "s2",
+          "quantity": 222,
+          "startTime": "11:21",
+          "endTime": "12:21",
+          "pricePerPerson": 3330
+        }
+      ],
+      "bookingCode": "DSA14110478",
+      "totalAmount": 3330,
+      "status": "pending",
+      "createdAt": "2024-11-14T05:35:59.944Z"
+    },
+    {
+      "id": "7dcd",
+      "companyName": "sdadas",
+      "companyEmail": "asdads@adsads",
+      "companyPhone": "+541111111111",
+      "venueId": "v2",
+      "eventDate": "2222-02-22",
+      "startTime": "11:11",
+      "endTime": "22:22",
+      "totalPeople": 22,
+      "services": [
+        {
+          "serviceId": "s2",
+          "quantity": 11,
+          "startTime": "11:11",
+          "endTime": "22:22",
+          "pricePerPerson": 165
+        }
+      ],
+      "bookingCode": "SDA14115720",
+      "totalAmount": 165,
+      "status": "pending",
+      "createdAt": "2024-11-14T05:53:49.264Z"
+    },
+    {
+      "id": "ace4",
+      "companyName": "daasddasads",
+      "companyEmail": "asds@dasasd",
+      "companyPhone": "+541111111111",
+      "venueId": "v1",
+      "eventDate": "2024-11-22",
+      "startTime": "11:11",
+      "endTime": "22:22",
+      "totalPeople": 50,
+      "services": [
+        {
+          "serviceId": "s2",
+          "quantity": 25,
+          "startTime": "11:11",
+          "endTime": "22:22",
+          "pricePerPerson": 375
+        }
+      ],
+      "bookingCode": "DAA14118959",
+      "totalAmount": 375,
+      "status": "pending",
+      "createdAt": "2024-11-15T00:41:45.834Z"
+    },
+    {
+      "id": "c4cf",
+      "companyName": "dadasddas",
+      "companyEmail": "asdasd@adad",
+      "companyPhone": "+541111111111",
+      "venueId": "v1",
+      "eventDate": "2024-11-22",
+      "startTime": "11:11",
+      "endTime": "22:22",
+      "totalPeople": 23,
+      "services": [
+        {
+          "serviceId": "s2",
+          "quantity": 11,
+          "startTime": "11:11",
+          "endTime": "22:22",
+          "pricePerPerson": 165
+        }
+      ],
+      "bookingCode": "DAD14119019",
+      "totalAmount": 165,
+      "status": "pending",
+      "createdAt": "2024-11-15T02:35:00.518Z"
+    }
+  ],
+  "availability": [
+    {
+      "id": "1",
+      "venueId": "v1",
+      "date": "2024-10-28",
+      "available": false
+    },
+    {
+      "id": "2",
+      "venueId": "v1",
+      "date": "2024-10-29",
+      "available": true
+    },
+    {
+      "id": "3",
+      "venueId": "v2",
+      "date": "2024-10-28",
+      "available": true
+    },
+    {
+      "id": "4",
+      "venueId": "v2",
+      "date": "2024-10-29",
+      "available": false
+    }
+  ]
+}
